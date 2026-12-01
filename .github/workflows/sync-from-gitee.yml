@@ -1,0 +1,22 @@
+name: Sync from Gitee
+on:
+  schedule:
+    - cron: '0 */6 * * *' # 每6小时自动检查一次，可自定义频率
+  workflow_dispatch: # 支持在Actions页面手动触发
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout GitHub repo
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0 # 拉取所有历史，便于合并
+
+    - name: Pull from Gitee
+      run: |
+        git remote add gitee https://gitee.com/tianyeHome/OpenPub.git
+        git pull gitee main --allow-unrelated-histories # 首次合并时可能需要此参数
+
+    - name: Push to GitHub
+      run: git push origin main
