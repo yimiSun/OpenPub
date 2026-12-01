@@ -16,7 +16,7 @@ jobs:
     - name: Pull from Gitee
       run: |
         git remote add gitee https://gitee.com/tianyeHome/OpenPub.git
-        git pull gitee main --allow-unrelated-histories # 首次合并时可能需要此参数
+        git pull gitee master --allow-unrelated-histories # 首次合并时可能需要此参数
 
     - name: Push to GitHub
-      run: git push origin main
+      run: git push origin master
